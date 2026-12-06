@@ -76,8 +76,24 @@ export async function uploadImage(file, onProgress, signal) {
  * pass through the serverless API. Files over 90 MB are sent in 20 MB chunks.
  */
 export async function uploadVideo(file, onProgress, signal) {
-  const { data: sig } = await api.get('/videos/upload/signature', { params: { resourceType: 'video' } });
-  const s = sig.data;
+  let s;
+  try {
+    const { data: sig } = await api.get('/videos/upload/signature', { params: { resourceType: 'video' }, signal });
+    s = sig.data;
+  } catch (err) {
+    if (err.response?.status !== 503) throw err;
+    if (file.size > IMAGE_MAX) {
+      throw new Error('Video uploads over 4 MB need Cloudinary (or use a YouTube / Vimeo URL).');
+    }
+    const form = new FormData();
+    form.append('video', file);
+    const { data } = await api.post('/videos/upload/video', form, {
+      signal,
+      onUploadProgress: (e) => e.total && onProgress?.(Math.round((e.loaded / e.total) * 100)),
+    });
+    onProgress?.(100);
+    return data.data;
+  }
   const url = `https://api.cloudinary.com/v1_1/${s.cloudName}/video/upload`;
   const buildForm = (blob) => {
     const f = new FormData();

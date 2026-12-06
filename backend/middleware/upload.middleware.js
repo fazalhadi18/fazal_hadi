@@ -1,6 +1,7 @@
 import multer from 'multer';
 import cloudinary from '../library/cloudinary.js';
 import { isCloudinaryConfigured } from '../library/cloudinary.js';
+import Asset from '../models/Asset.model.js';
 import { ApiError } from '../utils/helper.js';
 
 // Images go through the API (Vercel body limit is ~4.5 MB, so cap at 4 MB).
@@ -15,12 +16,21 @@ export const requireCloudinary = (_req, _res, next) => {
   next();
 };
 
-export const requireImageStorage = (_req, _res, next) => {
-  if (!isCloudinaryConfigured() && !canStoreUploadsLocally()) return next(new ApiError(503, 'Uploads need Cloudinary outside local development'));
-  next();
-};
+export const requireImageStorage = (_req, _res, next) => next();
+
+export async function saveBufferToDb(req, file) {
+  const asset = await Asset.create({
+    contentType: file.mimetype,
+    filename: file.originalname || '',
+    size: file.size ?? file.buffer.length,
+    data: file.buffer,
+  });
+  const baseUrl = `${req.protocol}://${req.get('host')}`;
+  return { url: `${baseUrl}/api/uploads/${asset._id}`, publicId: `db:${asset._id}` };
+}
 
 const ALLOWED_IMAGES = ['image/jpeg', 'image/png', 'image/webp'];
+const ALLOWED_VIDEOS = ['video/mp4', 'video/quicktime', 'video/webm', 'video/x-matroska', 'video/x-msvideo'];
 
 export const uploadImage = multer({
   storage: multer.memoryStorage(),
@@ -28,6 +38,13 @@ export const uploadImage = multer({
   fileFilter: (_req, file, cb) =>
     ALLOWED_IMAGES.includes(file.mimetype) ? cb(null, true) : cb(new ApiError(400, 'Only JPG, PNG or WebP images are allowed')),
 }).single('image');
+
+export const uploadSmallVideo = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: IMAGE_MAX_BYTES, files: 1 },
+  fileFilter: (_req, file, cb) =>
+    ALLOWED_VIDEOS.includes(file.mimetype) ? cb(null, true) : cb(new ApiError(400, 'Use an MP4, MOV, WebM, MKV or AVI video')),
+}).single('video');
 
 export const uploadResume = multer({
   storage: multer.memoryStorage(),

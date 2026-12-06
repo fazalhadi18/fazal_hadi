@@ -1,9 +1,9 @@
 import { Router } from 'express';
 import { body, param } from 'express-validator';
-import { listVideos, getVideo, createVideo, updateVideo, deleteVideo, setVideoStatus, getUploadSignature, uploadImageFile } from '../controllers/video.controller.js';
+import { listVideos, getVideo, createVideo, updateVideo, deleteVideo, setVideoStatus, getUploadSignature, uploadImageFile, uploadSmallVideoFile } from '../controllers/video.controller.js';
 import { adminOnly, optionalAuth } from '../middleware/auth.middleware.js';
 import { validate } from '../middleware/error.middleware.js';
-import { requireCloudinary, requireImageStorage, uploadImage } from '../middleware/upload.middleware.js';
+import { requireCloudinary, requireImageStorage, uploadImage, uploadSmallVideo } from '../middleware/upload.middleware.js';
 
 const router = Router();
 const id = param('id').isMongoId().withMessage('Invalid video ID');
@@ -13,8 +13,8 @@ const videoRules = [
   body('description').optional().trim().isLength({ max: 2000 }).withMessage('Description is too long (max 2000)'),
   body('category').trim().notEmpty().withMessage('Category is required'),
   body('videoSource').isIn(['upload', 'youtube', 'vimeo']).withMessage('Invalid video source'),
-  body('videoUrl').trim().isURL({ protocols: ['http', 'https'], require_protocol: true }).withMessage('A valid video URL is required'),
-  body('thumbnail').optional({ checkFalsy: true }).isURL({ protocols: ['http', 'https'], require_protocol: true }).withMessage('Invalid thumbnail URL'),
+  body('videoUrl').trim().isURL({ protocols: ['http', 'https'], require_protocol: true, require_tld: false }).withMessage('A valid video URL is required'),
+  body('thumbnail').optional({ checkFalsy: true }).isURL({ protocols: ['http', 'https'], require_protocol: true, require_tld: false }).withMessage('Invalid thumbnail URL'),
   body('status').optional().isIn(['draft', 'published']).withMessage('Invalid status'),
   body('featured').optional().isBoolean().withMessage('Featured must be true or false'),
   body('projectDate').optional({ checkFalsy: true }).isISO8601().withMessage('Invalid project date'),
@@ -24,6 +24,7 @@ const videoRules = [
 // Admin upload helpers — declared before "/:id" so they are not treated as IDs.
 router.get('/upload/signature', adminOnly, requireCloudinary, getUploadSignature);
 router.post('/upload/image', adminOnly, requireImageStorage, uploadImage, uploadImageFile);
+router.post('/upload/video', adminOnly, uploadSmallVideo, uploadSmallVideoFile);
 
 router.get('/', optionalAuth, listVideos);
 router.get('/:id', optionalAuth, [id], validate, getVideo);

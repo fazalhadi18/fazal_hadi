@@ -11,6 +11,7 @@ import categoryRoutes from './routes/category.routes.js';
 import portfolioRoutes from './routes/portfolio.routes.js';
 import testimonialRoutes from './routes/testimonial.routes.js';
 import dashboardRoutes from './routes/dashboard.routes.js';
+import uploadRoutes from './routes/upload.routes.js';
 import { notFound, errorHandler } from './middleware/error.middleware.js';
 
 const app = express();
@@ -48,6 +49,7 @@ app.use('/api/categories', categoryRoutes);
 app.use('/api/portfolio', portfolioRoutes);
 app.use('/api/testimonials', testimonialRoutes);
 app.use('/api/admin/dashboard', dashboardRoutes);
+app.use('/api/uploads', uploadRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

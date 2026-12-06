@@ -1,11 +1,7 @@
-import { mkdir, writeFile } from 'node:fs/promises';
-import path from 'node:path';
-import { randomUUID } from 'node:crypto';
-import { fileURLToPath } from 'node:url';
 import Video from '../models/Video.model.js';
 import Category from '../models/Category.model.js';
 import cloudinary, { deleteAsset, isCloudinaryConfigured, isOwnCloudinaryUrl } from '../library/cloudinary.js';
-import { canStoreUploadsLocally, signedUploadParams, uploadBufferToCloudinary } from '../middleware/upload.middleware.js';
+import { saveBufferToDb, signedUploadParams, uploadBufferToCloudinary } from '../middleware/upload.middleware.js';
 import { ApiError, asyncHandler, escapeRegex } from '../utils/helper.js';
 
 const FIELDS = ['title', 'description', 'thumbnail', 'thumbnailPublicId', 'videoSource', 'videoUrl', 'cloudinaryPublicId', 'category', 'projectDate', 'duration', 'featured', 'status'];
@@ -99,14 +95,12 @@ export const uploadImageFile = asyncHandler(async (req, res) => {
     const r = await uploadBufferToCloudinary(req.file.buffer);
     return res.status(201).json({ success: true, data: { url: r.secure_url, publicId: r.public_id } });
   }
-  if (!canStoreUploadsLocally()) throw new ApiError(503, 'Image uploads need Cloudinary outside local development');
-  const extension = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' }[req.file.mimetype];
-  const filename = `${randomUUID()}${extension}`;
-  const uploadDir = fileURLToPath(new URL('../uploads/', import.meta.url));
-  await mkdir(uploadDir, { recursive: true });
-  await writeFile(path.join(uploadDir, filename), req.file.buffer);
-  const baseUrl = `${req.protocol}://${req.get('host')}`;
-  res.status(201).json({ success: true, data: { url: `${baseUrl}/uploads/${filename}`, publicId: `local:${filename}` } });
+  res.status(201).json({ success: true, data: await saveBufferToDb(req, req.file) });
+});
+
+export const uploadSmallVideoFile = asyncHandler(async (req, res) => {
+  if (!req.file) throw new ApiError(400, 'No video provided');
+  res.status(201).json({ success: true, data: await saveBufferToDb(req, req.file) });
 });
 
 export { cloudinary };

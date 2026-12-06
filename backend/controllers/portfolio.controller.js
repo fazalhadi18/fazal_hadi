@@ -1,10 +1,7 @@
-import { mkdir, writeFile } from 'node:fs/promises';
-import path from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { fileURLToPath } from 'node:url';
 import Portfolio from '../models/Portfolio.model.js';
 import cloudinary, { deleteAsset, isCloudinaryConfigured } from '../library/cloudinary.js';
-import { canStoreUploadsLocally } from '../middleware/upload.middleware.js';
+import { saveBufferToDb } from '../middleware/upload.middleware.js';
 import { ApiError, asyncHandler, defaultPortfolio } from '../utils/helper.js';
 
 const getOrCreate = async () => (await Portfolio.findOne()) || Portfolio.create(defaultPortfolio);
@@ -24,13 +21,7 @@ export const uploadResumeFile = asyncHandler(async (req, res) => {
     });
     return res.status(201).json({ success: true, data: { url: result.secure_url, publicId: result.public_id } });
   }
-  if (!canStoreUploadsLocally()) throw new ApiError(503, 'Resume uploads need Cloudinary outside local development');
-  const filename = `${randomUUID()}.pdf`;
-  const uploadDir = fileURLToPath(new URL('../uploads/', import.meta.url));
-  await mkdir(uploadDir, { recursive: true });
-  await writeFile(path.join(uploadDir, filename), req.file.buffer);
-  const baseUrl = `${req.protocol}://${req.get('host')}`;
-  res.status(201).json({ success: true, data: { url: `${baseUrl}/uploads/${filename}`, publicId: `local:${filename}` } });
+  res.status(201).json({ success: true, data: await saveBufferToDb(req, req.file) });
 });
 
 export const updatePortfolio = asyncHandler(async (req, res) => {

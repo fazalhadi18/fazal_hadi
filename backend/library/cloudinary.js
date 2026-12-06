@@ -2,6 +2,8 @@ import { v2 as cloudinary } from 'cloudinary';
 import { unlink } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import mongoose from 'mongoose';
+import Asset from '../models/Asset.model.js';
 
 export const isCloudinaryConfigured = () =>
   Boolean(process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET);
@@ -24,6 +26,15 @@ export async function deleteAsset(publicId, resourceType = 'image') {
     }
     return;
   }
+  if (publicId.startsWith('db:')) {
+    const id = publicId.slice('db:'.length);
+    if (mongoose.isValidObjectId(id)) {
+      try { await Asset.findByIdAndDelete(id); } catch (err) {
+        console.error(`DB asset delete failed (${id}):`, err.message);
+      }
+    }
+    return;
+  }
   if (!isCloudinaryConfigured()) return;
   try {
     await cloudinary.uploader.destroy(publicId, { resource_type: resourceType, invalidate: true });
@@ -36,6 +47,7 @@ export async function deleteAsset(publicId, resourceType = 'image') {
 export function isOwnCloudinaryUrl(url) {
   try {
     const u = new URL(url);
+    if (/^\/api\/uploads\/[a-f0-9]{24}$/i.test(u.pathname)) return true;
     if (!process.env.VERCEL && process.env.NODE_ENV !== 'production' && u.pathname.startsWith('/uploads/')) return true;
     if (!isCloudinaryConfigured()) return false;
     return u.hostname === 'res.cloudinary.com' && u.pathname.startsWith(`/${process.env.CLOUDINARY_CLOUD_NAME}/`);

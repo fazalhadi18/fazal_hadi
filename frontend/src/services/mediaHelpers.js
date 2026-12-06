@@ -1,0 +1,40 @@
+export const ytId = (url = '') => url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/)?.[1];
+export const vimeoId = (url = '') => url.match(/vimeo\.com\/(?:video\/)?(\d+)/)?.[1];
+
+/** Best available thumbnail: uploaded → YouTube → Cloudinary frame grab → null. */
+export function getThumb(v) {
+  if (v.thumbnail) return v.thumbnail;
+  if (v.videoSource === 'youtube') {
+    const id = ytId(v.videoUrl);
+    if (id) return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  }
+  if (v.videoSource === 'upload' && v.videoUrl?.includes('/video/upload/')) {
+    return v.videoUrl.replace('/video/upload/', '/video/upload/so_0,w_800/').replace(/\.[a-z0-9]+$/i, '.jpg');
+  }
+  return null;
+}
+
+export function getEmbedUrl(v) {
+  if (v.videoSource === 'youtube') {
+    const id = ytId(v.videoUrl);
+    return id ? `https://www.youtube.com/embed/${id}?autoplay=1&rel=0` : null;
+  }
+  if (v.videoSource === 'vimeo') {
+    const id = vimeoId(v.videoUrl);
+    return id ? `https://player.vimeo.com/video/${id}?autoplay=1` : null;
+  }
+  return null;
+}
+
+export const formatDate = (d) => (d ? new Date(d).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '');
+
+const cleanWhatsApp = (val = '') => {
+  const s = String(val).trim();
+  if (!s || /x/i.test(s)) return '';
+  let digits = s.replace(/\D/g, '');
+  if (/^03\d{9}$/.test(digits)) digits = `92${digits.slice(1)}`;
+  return digits.length >= 8 ? digits : '';
+};
+
+export const resolveWhatsAppNumber = (portfolioNumber) =>
+  cleanWhatsApp(portfolioNumber) || cleanWhatsApp(import.meta.env.VITE_WHATSAPP_NUMBER);

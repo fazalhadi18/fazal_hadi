@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 160" role="img" aria-labelledby="title">
+  <title id="title">Creatives logo for light backgrounds</title>
+  <g stroke-linejoin="round">
+    <path d="M18 55h45l28-33h55v104H18z" fill="#171717"/>
+    <path d="M28 65h36l26-30h44v82H28z" fill="#f8f8f8"/>
+    <path d="M145 22h18v104h-18z" fill="#d49b20"/>
+    <path d="M163 22h10v104h-10z" fill="#9b7018"/>
+    <circle cx="91" cy="83" r="30" fill="#d49b20"/>
+    <circle cx="91" cy="83" r="19" fill="#f8f8f8"/>
+    <path d="M91 64v19l14-13M72 83h19l-8 17m27-1-19-16 2 23m14-38-16 15 20 3" fill="none" stroke="#171717" stroke-width="5" stroke-linecap="round"/>
+    <path d="M151 38h7v12h-7zm0 22h7v12h-7zm0 22h7v12h-7zm0 22h7v12h-7z" fill="#171717"/>
+    <path d="m108 74 15 9-15 9z" fill="#171717"/>
+  </g>
+  <text x="192" y="105" fill="#171717" font-family="Arial,sans-serif" font-size="66" font-weight="900" letter-spacing="-3">CREATIVES</text>
+</svg>

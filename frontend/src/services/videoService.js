@@ -1,0 +1,115 @@
+import axios from 'axios';
+import api from './api';
+
+const unwrap = (p) => p.then((r) => r.data);
+
+export const videoService = {
+  list: (params, signal) => unwrap(api.get('/videos', { params, signal })),
+  get: (id) => unwrap(api.get(`/videos/${id}`)).then((r) => r.data),
+  create: (body) => unwrap(api.post('/videos', body)).then((r) => r.data),
+  update: (id, body) => unwrap(api.put(`/videos/${id}`, body)).then((r) => r.data),
+  remove: (id) => unwrap(api.delete(`/videos/${id}`)),
+  setStatus: (id, status) => unwrap(api.patch(`/videos/${id}/status`, { status })).then((r) => r.data),
+};
+
+export const categoryService = {
+  list: (params) => unwrap(api.get('/categories', { params })).then((r) => r.data),
+  create: (body) => unwrap(api.post('/categories', body)),
+  update: (id, body) => unwrap(api.put(`/categories/${id}`, body)),
+  remove: (id) => unwrap(api.delete(`/categories/${id}`)),
+};
+
+export const portfolioService = {
+  get: () => unwrap(api.get('/portfolio')).then((r) => r.data),
+  update: (body) => unwrap(api.put('/portfolio', body)).then((r) => r.data),
+  uploadResume: (file, onProgress) => {
+    const form = new FormData();
+    form.append('resume', file);
+    return unwrap(api.post('/portfolio/resume', form, {
+      onUploadProgress: (e) => e.total && onProgress?.(Math.round((e.loaded / e.total) * 100)),
+    })).then((r) => r.data);
+  },
+};
+
+export const testimonialService = {
+  list: () => unwrap(api.get('/testimonials')).then((r) => r.data),
+  create: (body) => unwrap(api.post('/testimonials', body)),
+  update: (id, body) => unwrap(api.put(`/testimonials/${id}`, body)),
+  remove: (id) => unwrap(api.delete(`/testimonials/${id}`)),
+};
+
+export const dashboardService = {
+  stats: () => unwrap(api.get('/admin/dashboard/stats')).then((r) => r.data),
+  activity: () => unwrap(api.get('/admin/dashboard/recent-activity')).then((r) => r.data),
+};
+
+/* ---------- uploads ---------- */
+export const IMAGE_MAX = 4 * 1024 * 1024;
+export const VIDEO_MAX = 500 * 1024 * 1024;
+const VIDEO_TYPES = ['video/mp4', 'video/quicktime', 'video/webm', 'video/x-matroska', 'video/x-msvideo'];
+const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+
+export function validateFile(file, kind) {
+  if (kind === 'image') {
+    if (!IMAGE_TYPES.includes(file.type)) return 'Use a JPG, PNG or WebP image.';
+    if (file.size > IMAGE_MAX) return 'Image is too large. Maximum size is 4 MB.';
+  } else {
+    if (!VIDEO_TYPES.includes(file.type)) return 'Use an MP4, MOV, WebM, MKV or AVI video.';
+    if (file.size > VIDEO_MAX) return 'Video is too large. Maximum size is 500 MB.';
+  }
+  return null;
+}
+
+/** Image upload through the API (multer → Cloudinary). Returns { url, publicId }. */
+export async function uploadImage(file, onProgress, signal) {
+  const form = new FormData();
+  form.append('image', file);
+  const { data } = await api.post('/videos/upload/image', form, {
+    signal,
+    onUploadProgress: (e) => e.total && onProgress?.(Math.round((e.loaded / e.total) * 100)),
+  });
+  return data.data;
+}
+
+/**
+ * Video upload straight to Cloudinary with a server-signed request, so large files never
+ * pass through the serverless API. Files over 90 MB are sent in 20 MB chunks.
+ */
+export async function uploadVideo(file, onProgress, signal) {
+  const { data: sig } = await api.get('/videos/upload/signature', { params: { resourceType: 'video' } });
+  const s = sig.data;
+  const url = `https://api.cloudinary.com/v1_1/${s.cloudName}/video/upload`;
+  const buildForm = (blob) => {
+    const f = new FormData();
+    f.append('file', blob);
+    f.append('api_key', s.apiKey);
+    f.append('timestamp', s.timestamp);
+    f.append('signature', s.signature);
+    f.append('folder', s.folder);
+    return f;
+  };
+
+  const CHUNK = 20 * 1024 * 1024;
+  let result;
+  if (file.size <= 90 * 1024 * 1024) {
+    ({ data: result } = await axios.post(url, buildForm(file), {
+      signal,
+      onUploadProgress: (e) => e.total && onProgress?.(Math.round((e.loaded / e.total) * 100)),
+    }));
+  } else {
+    const uploadId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    let sent = 0;
+    for (let start = 0; start < file.size; start += CHUNK) {
+      const end = Math.min(start + CHUNK, file.size);
+      const res = await axios.post(url, buildForm(file.slice(start, end)), {
+        signal,
+        headers: { 'X-Unique-Upload-Id': uploadId, 'Content-Range': `bytes ${start}-${end - 1}/${file.size}` },
+        onUploadProgress: (e) => onProgress?.(Math.min(99, Math.round(((sent + e.loaded) / file.size) * 100))),
+      });
+      sent += end - start;
+      result = res.data;
+    }
+  }
+  onProgress?.(100);
+  return { url: result.secure_url, publicId: result.public_id, duration: result.duration };
+}

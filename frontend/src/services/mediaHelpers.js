@@ -38,3 +38,9 @@ const cleanWhatsApp = (val = '') => {
 
 export const resolveWhatsAppNumber = (portfolioNumber) =>
   cleanWhatsApp(portfolioNumber) || cleanWhatsApp(import.meta.env.VITE_WHATSAPP_NUMBER);
+
+export const getResumeDownloadUrl = (url = '') => {
+  if (!url) return '';
+  if (!url.includes('/api/uploads/')) return url;
+  return `${url}${url.includes('?') ? '&' : '?'}download=1`;
+};

@@ -20,7 +20,10 @@ export default function About({ portfolio: p }) {
           {p.achievements?.length > 0 && (
             <ul className="ticks">{p.achievements.map((a, i) => <li key={i}>{a}</li>)}</ul>
           )}
-          <a href="#contact" className="btn btn-primary">Let’s work together</a>
+          <div className="about-actions">
+            <a href="#contact" className="btn btn-primary">Let’s work together</a>
+            {p.resumeUrl && <a href="#resume" className="btn btn-ghost">View resume</a>}
+          </div>
         </div>
       </div>
     </section>

@@ -16,7 +16,12 @@ router.get(
     res.set('Content-Type', asset.contentType);
     res.set('Accept-Ranges', 'bytes');
     res.set('Cache-Control', 'public, max-age=31536000, immutable');
-    if (asset.contentType === 'application/pdf') res.set('Content-Disposition', 'inline');
+    res.removeHeader('X-Frame-Options');
+    res.set('Content-Security-Policy', 'frame-ancestors *');
+    if (asset.contentType === 'application/pdf') {
+      const safeName = (asset.filename || 'resume.pdf').replace(/["\\/\r\n]/g, '_');
+      res.set('Content-Disposition', req.query.download === '1' ? `attachment; filename="${safeName}"` : `inline; filename="${safeName}"`);
+    }
 
     const range = req.headers.range;
     const match = range?.match(/^bytes=(\d*)-(\d*)$/);

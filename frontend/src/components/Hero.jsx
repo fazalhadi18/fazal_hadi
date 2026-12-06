@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { FiArrowUpRight, FiDownload } from 'react-icons/fi';
+import { getResumeDownloadUrl } from '../services/mediaHelpers';
 
 const tracks = [
   { name: 'V2', clips: [[4, 14, 'a'], [22, 18, 'b'], [48, 10, 'a'], [66, 24, 'c']] },
@@ -66,7 +67,7 @@ export default function Hero({ portfolio = {} }) {
           <motion.div className="hero-cta" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.45 }}>
             <a href="#portfolio" className="btn btn-primary">{portfolio.heroPrimaryCta || 'Explore my work'} <FiArrowUpRight aria-hidden="true" /></a>
             <a href="#contact" className="btn btn-ghost">{portfolio.heroSecondaryCta || "Let's work together"}</a>
-            {portfolio.resumeUrl && <a href={portfolio.resumeUrl} className="btn btn-ghost" target="_blank" rel="noreferrer" aria-label={`Download ${portfolio.name || 'the'} resume`}><FiDownload aria-hidden="true" /> Download resume</a>}
+            {portfolio.resumeUrl && <a href={getResumeDownloadUrl(portfolio.resumeUrl)} className="btn btn-ghost" download aria-label={`Download ${portfolio.name || 'the'} resume`}><FiDownload aria-hidden="true" /> Download resume</a>}
           </motion.div>
           <div className="hero-specialties" aria-label="Specialties">
             {specialties.map((item, index) => <span className="specialty-item" key={`${item}-${index}`}>{index > 0 && <i />}{item}</span>)}

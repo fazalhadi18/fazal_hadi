@@ -11,8 +11,8 @@
   --danger: #ff5d5d;
   --ok: #4cc38a;
   --glass: rgba(18, 19, 22, 0.72);
-  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --display: "Poppins", "Segoe UI", system-ui, sans-serif;
+  --body: "Poppins", "Segoe UI", system-ui, sans-serif;
   --r: 14px;
   --r-lg: 20px;
   color-scheme: dark;

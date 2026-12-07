@@ -33,7 +33,8 @@ export default function VideoUploader({ label, url, onChange }) {
         <div>
           <button type="button" className="btn btn-ghost sm" onClick={() => input.current?.click()} disabled={pct !== null}>{pct !== null ? `Uploading ${pct}%` : url ? 'Replace video' : 'Upload video'}</button>
           {url && pct === null && <button type="button" className="btn btn-link sm" onClick={() => onChange({ url: '', publicId: '' })}>Remove</button>}
-          <small className="muted block">MP4, MOV, WebM, MKV or AVI, up to 500 MB.</small>
+          <small className="muted block">MP4, MOV, WebM, MKV or AVI.</small>
+          <small className="muted block">After uploading, click Save changes below to show it in the hero section.</small>
           {pct !== null && <div className="progress"><i style={{ width: `${pct}%` }} /></div>}
           {error && <small className="err">{error}</small>}
         </div>

@@ -26,7 +26,7 @@
 .hero h1.hero-title {
   max-width: none;
   font-size: clamp(1.7rem, 3vw, 3.2rem);
-  line-height: 1.9;
+  line-height: 1.3;
 }
 
 .hero .hero-title-line {

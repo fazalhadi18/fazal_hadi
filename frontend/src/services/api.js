@@ -25,7 +25,15 @@ api.interceptors.response.use(
   }
 );
 
-export const errMsg = (err) =>
-  err.response?.data?.message || (err.code === 'ERR_NETWORK' ? 'Cannot reach the server. Check your connection.' : err.message) || 'Something went wrong';
+export const errMsg = (err) => {
+  const responseData = err.response?.data;
+  // Direct Cloudinary uploads return their validation details under `error.message`,
+  // while API responses use the top-level `message` field.
+  const message = responseData?.message || responseData?.error?.message;
+  if (message) return message;
+  if (err.code === 'ERR_NETWORK') return 'Cannot reach the server. Check your connection.';
+  if (err.response?.status) return `Upload failed (HTTP ${err.response.status}). Please try again.`;
+  return err.message || 'Something went wrong';
+};
 
 export default api;

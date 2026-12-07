@@ -83,6 +83,7 @@ If upload still fails, confirm the three values are on the **backend** Vercel pr
 
 ## 6. How uploads work
 - **Videos** (up to 500 MB): when Cloudinary is configured, the browser sends the file directly to Cloudinary using a signed upload. Without Cloudinary, the browser sends 3 MB chunks to the API and they are stored in MongoDB. This stays below Vercel's ~4.5 MB request limit and supports byte-range playback.
+- **Google Drive videos**: paste a Drive share link in the hero showcase field or choose Google Drive as a project video source. Set the Drive file's General access to **Anyone with the link** and role **Viewer**; the site embeds Drive's player.
 - **Images** (thumbnail, profile, client photo; up to 4 MB): uploaded via the API (Multer → Cloudinary).
 - Video URLs and asset metadata are saved in MongoDB. Database stored video chunks are also removed when a video is deleted or replaced.
 - Cloudinary's free plan caps single video files (~100 MB). If a large upload is rejected, check your plan's limit.

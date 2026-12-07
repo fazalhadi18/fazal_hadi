@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { FiArrowUpRight, FiDownload } from 'react-icons/fi';
 import { getResumeDownloadUrl } from '../services/mediaHelpers';
+import { googleDriveEmbedUrl } from '../services/mediaHelpers';
 
 const tracks = [
   { name: 'V2', clips: [[4, 14, 'a'], [22, 18, 'b'], [48, 10, 'a'], [66, 24, 'c']] },
@@ -76,7 +77,9 @@ export default function Hero({ portfolio = {} }) {
 
         <motion.div className="hero-showcase" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }} aria-label="Video editing timeline illustration">
           <div className="showcase-frame">
-            {portfolio.heroShowcaseVideo && <video className="showcase-video" src={portfolio.heroShowcaseVideo} autoPlay muted loop playsInline />}
+            {portfolio.heroShowcaseVideo && (googleDriveEmbedUrl(portfolio.heroShowcaseVideo)
+              ? <iframe className="showcase-video" src={googleDriveEmbedUrl(portfolio.heroShowcaseVideo)} title="Hero showcase video" style={{ border: 0 }} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
+              : <video className="showcase-video" src={portfolio.heroShowcaseVideo} autoPlay muted loop playsInline />)}
           </div>
           <div className="showcase-bottomline"><span>SEQUENCE 01</span><span>00:00:16:24</span></div>
           <Timeline />

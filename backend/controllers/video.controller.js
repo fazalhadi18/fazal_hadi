@@ -15,6 +15,10 @@ async function assertValidVideo(data) {
   const host = new URL(data.videoUrl).hostname.replace(/^www\./, '');
   if (data.videoSource === 'youtube' && !['youtube.com', 'm.youtube.com', 'youtu.be'].includes(host)) throw new ApiError(422, 'Enter a valid YouTube URL');
   if (data.videoSource === 'vimeo' && !['vimeo.com', 'player.vimeo.com'].includes(host)) throw new ApiError(422, 'Enter a valid Vimeo URL');
+  if (data.videoSource === 'google-drive') {
+    const driveId = new URL(data.videoUrl).searchParams.get('id') || data.videoUrl.match(/\/file\/d\/([^/]+)/)?.[1];
+    if (host !== 'drive.google.com' || !driveId || !/^[\w-]+$/.test(driveId)) throw new ApiError(422, 'Enter a valid Google Drive share link');
+  }
   if (data.videoSource === 'upload') {
     if (!isOwnCloudinaryUrl(data.videoUrl) || !data.cloudinaryPublicId) throw new ApiError(422, 'Upload a video file first');
   }

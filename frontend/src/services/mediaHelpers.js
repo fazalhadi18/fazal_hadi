@@ -1,5 +1,17 @@
 export const ytId = (url = '') => url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/)?.[1];
 export const vimeoId = (url = '') => url.match(/vimeo\.com\/(?:video\/)?(\d+)/)?.[1];
+export const googleDriveId = (url = '') => {
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname !== 'drive.google.com') return null;
+    return parsed.searchParams.get('id') || parsed.pathname.match(/\/file\/d\/([^/]+)/)?.[1] || null;
+  } catch { return null; }
+};
+
+export const googleDriveEmbedUrl = (url = '') => {
+  const id = googleDriveId(url);
+  return id && /^[\w-]+$/.test(id) ? `https://drive.google.com/file/d/${id}/preview` : null;
+};
 
 /** Best available thumbnail: uploaded → YouTube → Cloudinary frame grab → null. */
 export function getThumb(v) {
@@ -23,6 +35,7 @@ export function getEmbedUrl(v) {
     const id = vimeoId(v.videoUrl);
     return id ? `https://player.vimeo.com/video/${id}?autoplay=1` : null;
   }
+  if (v.videoSource === 'google-drive') return googleDriveEmbedUrl(v.videoUrl);
   return null;
 }
 

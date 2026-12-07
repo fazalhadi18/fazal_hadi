@@ -88,6 +88,7 @@ export default function VideoForm({ initial, id }) {
           <option value="upload">Upload a video file</option>
           <option value="youtube">YouTube URL</option>
           <option value="vimeo">Vimeo URL</option>
+          <option value="google-drive">Google Drive URL</option>
         </select>
       </div>
 
@@ -102,7 +103,8 @@ export default function VideoForm({ initial, id }) {
             <input ref={fileInput} type="file" accept="video/mp4,video/quicktime,video/webm,video/x-matroska,video/x-msvideo" hidden onChange={pickVideo} />
           </div>
         ) : (
-          <input type="url" placeholder={form.videoSource === 'youtube' ? 'https://www.youtube.com/watch?v=…' : 'https://vimeo.com/…'} value={form.videoUrl} onChange={set('videoUrl')} />
+          <input type="url" placeholder={form.videoSource === 'youtube' ? 'https://www.youtube.com/watch?v=…' : form.videoSource === 'google-drive' ? 'https://drive.google.com/file/d/…/view' : 'https://vimeo.com/…'} value={form.videoUrl} onChange={set('videoUrl')} />
+          {form.videoSource === 'google-drive' && <small className="muted">Set the Drive file’s General access to “Anyone with the link” (Viewer).</small>}
         )}
         {errors.videoUrl && <small className="err">{errors.videoUrl}</small>}
       </div>

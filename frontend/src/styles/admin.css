@@ -403,6 +403,11 @@ td.actions > * {
   height: 100%;
   object-fit: cover;
 }
+.showcase-upload-preview iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
 .progress {
   position: relative;
   height: 8px;

@@ -5,7 +5,7 @@ const videoSchema = new mongoose.Schema(
     title: { type: String, required: true, trim: true, maxlength: 150 },
     description: { type: String, trim: true, maxlength: 2000, default: '' },
     thumbnail: { type: String, default: '' },
-    videoSource: { type: String, enum: ['upload', 'youtube', 'vimeo'], default: 'upload' },
+    videoSource: { type: String, enum: ['upload', 'youtube', 'vimeo', 'google-drive'], default: 'upload' },
     videoUrl: { type: String, required: true },
     cloudinaryPublicId: { type: String, default: '' },
     thumbnailPublicId: { type: String, default: '' },

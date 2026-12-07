@@ -12,7 +12,7 @@ const videoRules = [
   body('title').trim().notEmpty().withMessage('Title is required').isLength({ max: 150 }).withMessage('Title is too long (max 150)'),
   body('description').optional().trim().isLength({ max: 2000 }).withMessage('Description is too long (max 2000)'),
   body('category').trim().notEmpty().withMessage('Category is required'),
-  body('videoSource').isIn(['upload', 'youtube', 'vimeo']).withMessage('Invalid video source'),
+  body('videoSource').isIn(['upload', 'youtube', 'vimeo', 'google-drive']).withMessage('Invalid video source'),
   body('videoUrl').trim().isURL({ protocols: ['http', 'https'], require_protocol: true, require_tld: false }).withMessage('A valid video URL is required'),
   body('thumbnail').optional({ checkFalsy: true }).isURL({ protocols: ['http', 'https'], require_protocol: true, require_tld: false }).withMessage('Invalid thumbnail URL'),
   body('status').optional().isIn(['draft', 'published']).withMessage('Invalid status'),

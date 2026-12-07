@@ -1,9 +1,9 @@
 import { Router } from 'express';
 import { body, param } from 'express-validator';
-import { listVideos, getVideo, createVideo, updateVideo, deleteVideo, setVideoStatus, getUploadSignature, uploadImageFile, uploadSmallVideoFile } from '../controllers/video.controller.js';
+import { listVideos, getVideo, createVideo, updateVideo, deleteVideo, setVideoStatus, getUploadSignature, uploadImageFile, uploadSmallVideoFile, startChunkedVideoUpload, saveVideoChunk, finishChunkedVideoUpload, cancelChunkedVideoUpload } from '../controllers/video.controller.js';
 import { adminOnly, optionalAuth } from '../middleware/auth.middleware.js';
 import { validate } from '../middleware/error.middleware.js';
-import { requireCloudinary, requireImageStorage, uploadImage, uploadSmallVideo } from '../middleware/upload.middleware.js';
+import { requireCloudinary, requireImageStorage, uploadImage, uploadSmallVideo, uploadVideoChunk } from '../middleware/upload.middleware.js';
 
 const router = Router();
 const id = param('id').isMongoId().withMessage('Invalid video ID');
@@ -25,6 +25,10 @@ const videoRules = [
 router.get('/upload/signature', adminOnly, requireCloudinary, getUploadSignature);
 router.post('/upload/image', adminOnly, requireImageStorage, uploadImage, uploadImageFile);
 router.post('/upload/video', adminOnly, uploadSmallVideo, uploadSmallVideoFile);
+router.post('/upload/video/init', adminOnly, startChunkedVideoUpload);
+router.put('/upload/video/:id/chunks/:index', adminOnly, uploadVideoChunk, saveVideoChunk);
+router.post('/upload/video/:id/complete', adminOnly, finishChunkedVideoUpload);
+router.delete('/upload/video/:id', adminOnly, cancelChunkedVideoUpload);
 
 router.get('/', optionalAuth, listVideos);
 router.get('/:id', optionalAuth, [id], validate, getVideo);

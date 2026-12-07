@@ -71,10 +71,7 @@ export async function uploadImage(file, onProgress, signal) {
   return data.data;
 }
 
-/**
- * Video upload straight to Cloudinary with a server-signed request, so large files never
- * pass through the serverless API. Files over 90 MB are sent in 20 MB chunks.
- */
+/** Videos use Cloudinary when configured, otherwise send small chunks to the API. */
 export async function uploadVideo(file, onProgress, signal) {
   let s;
   try {
@@ -82,17 +79,28 @@ export async function uploadVideo(file, onProgress, signal) {
     s = sig.data;
   } catch (err) {
     if (err.response?.status !== 503) throw err;
-    if (file.size > IMAGE_MAX) {
-      throw new Error('Video uploads over 4 MB need Cloudinary (or use a YouTube / Vimeo URL).');
+    const chunkSize = 3 * 1024 * 1024;
+    const count = Math.ceil(file.size / chunkSize);
+    const { data: init } = await api.post('/videos/upload/video/init', {
+      filename: file.name, size: file.size, contentType: file.type, chunks: count,
+    }, { signal });
+    const uploadId = init.data.uploadId;
+    try {
+      for (let index = 0; index < count; index += 1) {
+        const form = new FormData();
+        form.append('chunk', file.slice(index * chunkSize, Math.min((index + 1) * chunkSize, file.size)), file.name);
+        await api.put(`/videos/upload/video/${uploadId}/chunks/${index}`, form, {
+          signal,
+          onUploadProgress: (e) => e.total && onProgress?.(Math.min(99, Math.round(((index * chunkSize + e.loaded) / file.size) * 100))),
+        });
+      }
+      const { data } = await api.post(`/videos/upload/video/${uploadId}/complete`, {}, { signal });
+      onProgress?.(100);
+      return data.data;
+    } catch (err) {
+      if (!signal?.aborted) api.delete(`/uploads/${uploadId}`).catch(() => {});
+      throw err;
     }
-    const form = new FormData();
-    form.append('video', file);
-    const { data } = await api.post('/videos/upload/video', form, {
-      signal,
-      onUploadProgress: (e) => e.total && onProgress?.(Math.round((e.loaded / e.total) * 100)),
-    });
-    onProgress?.(100);
-    return data.data;
   }
   const url = `https://api.cloudinary.com/v1_1/${s.cloudName}/video/upload`;
   const buildForm = (blob) => {

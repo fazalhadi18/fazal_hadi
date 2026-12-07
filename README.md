@@ -73,9 +73,9 @@ Run `npm run create-admin` once from your computer with the *production* `MONGO_
 **frontend/.env**: `VITE_API_URL`, `VITE_WHATSAPP_NUMBER` (digits with country code, no `+`).
 
 ## 6. How uploads work
-- **Videos** (up to 500 MB): the browser asks the API for a *signed* upload (`GET /api/videos/upload/signature`, admin only) and sends the file **directly to Cloudinary**, with a progress bar. Files over 90 MB are sent in 20 MB chunks. This avoids Vercel's ~4.5 MB request limit. The API secret never reaches the browser.
+- **Videos** (up to 500 MB): when Cloudinary is configured, the browser sends the file directly to Cloudinary using a signed upload. Without Cloudinary, the browser sends 3 MB chunks to the API and they are stored in MongoDB. This stays below Vercel's ~4.5 MB request limit and supports byte-range playback.
 - **Images** (thumbnail, profile, client photo; up to 4 MB): uploaded via the API (Multer → Cloudinary).
-- The Cloudinary URL + public ID are saved in MongoDB. Deleting a video (or replacing a file) deletes the old Cloudinary asset.
+- Video URLs and asset metadata are saved in MongoDB. Database stored video chunks are also removed when a video is deleted or replaced.
 - Cloudinary's free plan caps single video files (~100 MB). If a large upload is rejected, check your plan's limit.
 
 ## 7. API summary

@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import mongoose from 'mongoose';
 import Asset from '../models/Asset.model.js';
+import AssetChunk from '../models/AssetChunk.model.js';
 
 export const isCloudinaryConfigured = () =>
   Boolean(process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET);
@@ -29,7 +30,9 @@ export async function deleteAsset(publicId, resourceType = 'image') {
   if (publicId.startsWith('db:')) {
     const id = publicId.slice('db:'.length);
     if (mongoose.isValidObjectId(id)) {
-      try { await Asset.findByIdAndDelete(id); } catch (err) {
+      try {
+        await Promise.all([Asset.findByIdAndDelete(id), AssetChunk.deleteMany({ assetId: id })]);
+      } catch (err) {
         console.error(`DB asset delete failed (${id}):`, err.message);
       }
     }

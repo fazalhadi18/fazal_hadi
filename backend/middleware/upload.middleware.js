@@ -8,6 +8,7 @@ import { ApiError } from '../utils/helper.js';
 export const IMAGE_MAX_BYTES = 4 * 1024 * 1024;
 // Videos are uploaded directly from the browser with a signed request (see signedUploadParams).
 export const VIDEO_MAX_BYTES = 500 * 1024 * 1024;
+export const VIDEO_CHUNK_BYTES = 3 * 1024 * 1024;
 
 export const canStoreUploadsLocally = () => !process.env.VERCEL && process.env.NODE_ENV !== 'production';
 
@@ -45,6 +46,11 @@ export const uploadSmallVideo = multer({
   fileFilter: (_req, file, cb) =>
     ALLOWED_VIDEOS.includes(file.mimetype) ? cb(null, true) : cb(new ApiError(400, 'Use an MP4, MOV, WebM, MKV or AVI video')),
 }).single('video');
+
+export const uploadVideoChunk = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: VIDEO_CHUNK_BYTES, files: 1 },
+}).single('chunk');
 
 export const uploadResume = multer({
   storage: multer.memoryStorage(),

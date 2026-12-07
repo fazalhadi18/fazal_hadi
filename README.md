@@ -58,6 +58,15 @@ Variables: `VITE_API_URL=https://YOUR-API.vercel.app/api` and `VITE_WHATSAPP_NUM
 Finally, set `FRONTEND_URL` on the backend to the frontend's URL and **redeploy the backend** (CORS).
 Run `npm run create-admin` once from your computer with the *production* `MONGO_URI` in `backend/.env`.
 
+### Enable Cloudinary video uploads
+1. Sign in to [Cloudinary](https://cloudinary.com/), open the Console dashboard, and copy the **Cloud name**, **API Key**, and **API Secret**.
+2. For local development, copy `backend/.env.example` to `backend/.env` and paste those three values into the matching `CLOUDINARY_*` entries. Keep the API secret in the backend environment only; never put it in a `VITE_*` variable or frontend code.
+3. In Vercel, open the **backend** project → **Settings → Environment Variables**. Add `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` for the Production environment (and Preview too if you test preview deployments).
+4. Redeploy the backend project so it reads the new values. The frontend does not need Cloudinary credentials; it requests a signed upload from the API, then uploads the video directly to Cloudinary.
+5. In the admin dashboard, upload the video. For the hero showcase, click **Save changes** after the upload finishes.
+
+If upload still fails, confirm the three values are on the **backend** Vercel project and that it was redeployed. Check the Cloudinary account's video upload limits for the selected file size.
+
 ## 5. Environment variables
 **backend/.env**
 | Variable | Purpose |

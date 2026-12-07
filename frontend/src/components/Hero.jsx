@@ -59,8 +59,9 @@ export default function Hero({ portfolio = {} }) {
           <motion.p className="hero-role" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <span className="hero-role-dot" /> {portfolio.name || 'Fazal Hadi'} <span className="hero-role-divider">/</span> {portfolio.title || 'Video Editor & Motion Designer'}
           </motion.p>
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }}>
-            {portfolio.heroHeadline || 'Turning raw footage into'} <span>{portfolio.heroHighlight || 'stories that move.'}</span>
+          <motion.h1 className="hero-title" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }}>
+            <span className="hero-title-line hero-title-main">{portfolio.heroHeadline || 'Turning raw footage into'}</span>
+            <span className="hero-title-line hero-title-highlight">{portfolio.heroHighlight || 'stories that move.'}</span>
           </motion.h1>
           <motion.p className="hero-desc" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.3 }}>
             {portfolio.heroDescription || 'Thoughtful editing, cinematic color, and motion design that make every frame count.'}

@@ -320,13 +320,73 @@ td.actions > * {
   font-weight: 600;
   text-transform: capitalize;
 }
-.pill.published {
+.pill.published,
+.pill.approved {
   background: color-mix(in srgb, var(--ok) 18%, transparent);
   color: var(--ok);
 }
 .pill.draft {
   background: var(--surface-2);
   color: var(--muted);
+}
+.pill.pending {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+}
+.pill.rejected {
+  background: color-mix(in srgb, var(--danger) 16%, transparent);
+  color: var(--danger);
+}
+.testi-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.testi-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.testi-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+.testi-avatar.ph {
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+.testi-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.btn-approve {
+  background: color-mix(in srgb, var(--ok) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ok) 45%, transparent);
+  color: var(--ok);
+}
+.btn-approve:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ok) 28%, transparent);
+}
+.btn-reject {
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--danger) 42%, transparent);
+  color: var(--danger);
+}
+.btn-reject:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 24%, transparent);
 }
 .pager {
   display: flex;

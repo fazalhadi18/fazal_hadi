@@ -32,9 +32,11 @@ export const portfolioService = {
 };
 
 export const testimonialService = {
-  list: () => unwrap(api.get('/testimonials')).then((r) => r.data),
+  list: (params) => unwrap(api.get('/testimonials', { params })).then((r) => r.data),
+  submit: (body) => unwrap(api.post('/testimonials/submit', body)),
   create: (body) => unwrap(api.post('/testimonials', body)),
   update: (id, body) => unwrap(api.put(`/testimonials/${id}`, body)),
+  setStatus: (id, status) => unwrap(api.patch(`/testimonials/${id}/status`, { status })).then((r) => r.data),
   remove: (id) => unwrap(api.delete(`/testimonials/${id}`)),
 };
 
@@ -60,16 +62,20 @@ export function validateFile(file, kind) {
   return null;
 }
 
-/** Image upload through the API (multer → Cloudinary). Returns { url, publicId }. */
-export async function uploadImage(file, onProgress, signal) {
+const postImage = (endpoint, file, onProgress, signal) => {
   const form = new FormData();
   form.append('image', file);
-  const { data } = await api.post('/videos/upload/image', form, {
+  return api.post(endpoint, form, {
     signal,
     onUploadProgress: (e) => e.total && onProgress?.(Math.round((e.loaded / e.total) * 100)),
-  });
-  return data.data;
-}
+  }).then(({ data }) => data.data);
+};
+
+/** Image upload through the API (multer → Cloudinary or DB). Returns { url, publicId }. */
+export const uploadImage = (file, onProgress, signal) => postImage('/videos/upload/image', file, onProgress, signal);
+
+/** Public testimonial client photo upload (rate-limited). */
+export const uploadTestimonialImage = (file, onProgress, signal) => postImage('/testimonials/upload-image', file, onProgress, signal);
 
 /** Videos use Cloudinary when configured, otherwise send small chunks to the API. */
 export async function uploadVideo(file, onProgress, signal) {

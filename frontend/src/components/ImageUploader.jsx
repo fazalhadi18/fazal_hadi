@@ -3,7 +3,7 @@ import { uploadImage, validateFile } from '../services/videoService';
 import { errMsg } from '../services/api';
 
 /** value = { url, publicId }. Uploads through the API (multer → Cloudinary) with progress. */
-export default function ImageUploader({ label, url, onChange, round }) {
+export default function ImageUploader({ label, url, onChange, round, uploadFn = uploadImage }) {
   const input = useRef(null);
   const [pct, setPct] = useState(null);
   const [error, setError] = useState('');
@@ -17,7 +17,7 @@ export default function ImageUploader({ label, url, onChange, round }) {
     setError('');
     setPct(0);
     try {
-      const r = await uploadImage(file, setPct);
+      const r = await uploadFn(file, setPct);
       onChange({ url: r.url, publicId: r.publicId });
     } catch (err) {
       setError(errMsg(err));

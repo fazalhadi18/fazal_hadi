@@ -16,7 +16,14 @@ export default function AdminDashboard() {
   if (error) return <div className="alert">{error}</div>;
   if (!stats) return <div className="page-loading"><span className="spinner" /> Loading dashboard…</div>;
 
-  const cards = [['Total videos', stats.totalVideos], ['Published', stats.published], ['Drafts', stats.drafts], ['Categories', stats.totalCategories], ['Featured projects', stats.featuredProjects]];
+  const cards = [
+    ['Total videos', stats.totalVideos],
+    ['Published', stats.published],
+    ['Drafts', stats.drafts],
+    ['Categories', stats.totalCategories],
+    ['Featured projects', stats.featuredProjects],
+    ['Pending reviews', stats.pendingTestimonials ?? 0],
+  ];
   return (
     <>
       <h1 className="page-title">Dashboard</h1>
@@ -24,7 +31,9 @@ export default function AdminDashboard() {
       <div className="panel"><h2>Quick actions</h2><div className="row wrap">
         <Link className="btn btn-primary" to="/admin/videos/new">Add new video</Link>
         <Link className="btn btn-ghost" to="/admin/videos">Manage videos</Link>
-        <Link className="btn btn-ghost" to="/admin/testimonials">Add testimonial</Link>
+        <Link className="btn btn-ghost" to="/admin/testimonials">
+          Manage testimonials{stats.pendingTestimonials > 0 ? ` (${stats.pendingTestimonials} pending)` : ''}
+        </Link>
         <Link className="btn btn-ghost" to="/admin/portfolio?tab=about">Edit About Me</Link>
         <Link className="btn btn-ghost" to="/admin/portfolio?tab=hero">Edit hero &amp; logo</Link>
       </div></div>

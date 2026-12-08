@@ -4,7 +4,7 @@ import Asset from '../models/Asset.model.js';
 import AssetChunk from '../models/AssetChunk.model.js';
 import Category from '../models/Category.model.js';
 import cloudinary, { deleteAsset, isCloudinaryConfigured, isOwnCloudinaryUrl } from '../library/cloudinary.js';
-import { saveBufferToDb, signedUploadParams, uploadBufferToCloudinary, VIDEO_CHUNK_BYTES, VIDEO_MAX_BYTES } from '../middleware/upload.middleware.js';
+import { saveBufferToDb, signedUploadParams, storeImageAsset, VIDEO_CHUNK_BYTES, VIDEO_MAX_BYTES } from '../middleware/upload.middleware.js';
 import { ApiError, asyncHandler, escapeRegex } from '../utils/helper.js';
 
 const FIELDS = ['title', 'description', 'thumbnail', 'thumbnailPublicId', 'videoSource', 'videoUrl', 'cloudinaryPublicId', 'category', 'projectDate', 'duration', 'featured', 'status'];
@@ -97,12 +97,7 @@ export const getUploadSignature = asyncHandler(async (req, res) => {
 });
 
 export const uploadImageFile = asyncHandler(async (req, res) => {
-  if (!req.file) throw new ApiError(400, 'No image provided');
-  if (isCloudinaryConfigured()) {
-    const r = await uploadBufferToCloudinary(req.file.buffer);
-    return res.status(201).json({ success: true, data: { url: r.secure_url, publicId: r.public_id } });
-  }
-  res.status(201).json({ success: true, data: await saveBufferToDb(req, req.file) });
+  res.status(201).json({ success: true, data: await storeImageAsset(req, req.file) });
 });
 
 export const uploadSmallVideoFile = asyncHandler(async (req, res) => {

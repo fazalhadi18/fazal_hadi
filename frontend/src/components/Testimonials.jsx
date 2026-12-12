@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { FaStar } from 'react-icons/fa';
+import { FaQuoteLeft, FaStar } from 'react-icons/fa';
 import { FiCheckCircle, FiChevronLeft, FiChevronRight, FiSend } from 'react-icons/fi';
 import { testimonialService, uploadTestimonialImage } from '../services/videoService';
 import { errMsg } from '../services/api';
@@ -13,17 +13,6 @@ const samples = [
 ];
 
 const emptyForm = { clientName: '', project: '', rating: 5, feedback: '', clientImage: '', clientImagePublicId: '', website: '' };
-
-function StarRow({ value }) {
-  const count = Math.max(1, Math.min(5, Number(value) || 5));
-  return (
-    <div className="stars-display" aria-label={`${count} out of 5 stars`}>
-      {[1, 2, 3, 4, 5].map((n) => (
-        <FaStar key={n} className={n <= count ? 'on' : ''} aria-hidden="true" />
-      ))}
-    </div>
-  );
-}
 
 export default function Testimonials() {
   const [items, setItems] = useState(samples);
@@ -104,28 +93,28 @@ export default function Testimonials() {
 
   return (
     <section id="testimonials" className="section alt">
-      <div className="container narrow center">
+      <div className="container testimonial-container">
         <h2 className="section-title">What clients say</h2>
         <AnimatePresence mode="wait">
-          <motion.figure key={t._id} className="quote" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35 }}>
-            <StarRow value={t.rating} />
-            <blockquote>“{t.feedback}”</blockquote>
+          <motion.figure key={t._id} className="quote testimonial-card" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35 }}>
+            <span className="testimonial-quote-mark" aria-hidden="true"><FaQuoteLeft /></span>
+            <blockquote>&ldquo;{t.feedback}&rdquo;</blockquote>
             <figcaption>
               {t.clientImage ? <img src={t.clientImage} alt={t.clientName} /> : <span className="avatar">{t.clientName[0]}</span>}
               <div><strong>{t.clientName}</strong>{t.project && <span>{t.project}</span>}</div>
-              {t.sample && <em className="badge">Sample</em>}
             </figcaption>
           </motion.figure>
         </AnimatePresence>
         {items.length > 1 && (
-          <div className="slider-ctrl">
-            <button className="icon-btn" onClick={() => go(-1)} aria-label="Previous testimonial"><FiChevronLeft /></button>
-            <span>{(i % items.length) + 1} / {items.length}</span>
-            <button className="icon-btn" onClick={() => go(1)} aria-label="Next testimonial"><FiChevronRight /></button>
+          <div className="slider-ctrl testimonial-controls" aria-label="Testimonial navigation">
+            <button className="testimonial-arrow" onClick={() => go(-1)} aria-label="Previous testimonial"><FiChevronLeft /></button>
+            <div className="testimonial-dots">
+              {items.map((item, index) => <button key={item._id} className={`testimonial-dot${index === i % items.length ? ' active' : ''}`} onClick={() => setI(index)} aria-label={`Show testimonial ${index + 1}`} aria-current={index === i % items.length ? 'true' : undefined} />)}
+            </div>
+            <button className="testimonial-arrow" onClick={() => go(1)} aria-label="Next testimonial"><FiChevronRight /></button>
           </div>
         )}
       </div>
-
       <div id="leave-review" className="container narrow review-wrap">
         <div className="review-card">
           <div className="review-head">

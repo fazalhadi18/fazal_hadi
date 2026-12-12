@@ -10,7 +10,7 @@ export const getPortfolio = asyncHandler(async (_req, res) => {
   res.json({ success: true, data: await getOrCreate() });
 });
 
-const EDITABLE = ['name', 'title', 'logo', 'logoPublicId', 'lightLogo', 'lightLogoPublicId', 'darkLogo', 'darkLogoPublicId', 'heroHeadline', 'heroHighlight', 'heroDescription', 'heroPrimaryCta', 'heroSecondaryCta', 'heroSpecialties', 'heroShowcaseVideo', 'heroShowcaseVideoPublicId', 'about', 'achievements', 'yearsExperience', 'projectsCompleted', 'profileImage', 'profileImagePublicId', 'resumeUrl', 'resumePublicId', 'email', 'whatsapp', 'socialLinks', 'services', 'skills', 'experience'];
+const EDITABLE = ['name', 'title', 'logo', 'logoPublicId', 'lightLogo', 'lightLogoPublicId', 'darkLogo', 'darkLogoPublicId', 'heroHeadline', 'heroHighlight', 'heroDescription', 'heroPrimaryCta', 'heroSecondaryCta', 'heroSpecialties', 'heroShowcaseVideo', 'heroShowcaseVideoPublicId', 'about', 'aboutSecondary', 'achievements', 'yearsExperience', 'projectsCompleted', 'profileImage', 'profileImagePublicId', 'resumeUrl', 'resumePublicId', 'email', 'whatsapp', 'socialLinks', 'services', 'skills', 'experience'];
 
 export const uploadResumeFile = asyncHandler(async (req, res) => {
   if (!req.file) throw new ApiError(400, 'Choose a PDF resume to upload');

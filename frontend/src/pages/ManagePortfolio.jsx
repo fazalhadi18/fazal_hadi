@@ -75,6 +75,7 @@ export default function ManagePortfolio() {
           </div>
           <div className="field"><label className="field"><span>Years of experience</span><input type="number" min="0" value={p.yearsExperience} onChange={set('yearsExperience')} /></label><label className="field"><span>Projects delivered</span><input type="number" min="0" value={p.projectsCompleted} onChange={set('projectsCompleted')} /></label></div>
           <label className="field span2"><span>About me</span><textarea rows="6" value={p.about} onChange={set('about')} /></label>
+          <label className="field span2"><span>About me — secondary paragraph</span><textarea rows="4" value={p.aboutSecondary ?? ''} onChange={set('aboutSecondary')} /></label>
           <label className="field span2"><span>Achievements (one per line)</span><textarea rows="4" defaultValue={lines(p.achievements)} onBlur={(e) => setP({ ...p, achievements: toLines(e.target.value) })} /></label>
         </div>
       )}

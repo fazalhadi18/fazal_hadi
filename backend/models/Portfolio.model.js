@@ -19,6 +19,10 @@ const portfolioSchema = new mongoose.Schema(
     heroShowcaseVideo: { type: String, default: '' },
     heroShowcaseVideoPublicId: { type: String, default: '' },
     about: { type: String, default: '' },
+    aboutSecondary: {
+      type: String,
+      default: 'I treat every edit as storytelling first and software second: find the emotion in the footage, build rhythm with cuts and sound, then polish with color and motion.',
+    },
     achievements: [String],
     yearsExperience: { type: Number, default: 0 },
     projectsCompleted: { type: Number, default: 0 },

@@ -42,6 +42,8 @@ export const defaultPortfolio = {
   heroSpecialties: ['Video editing', 'Motion design', 'Color grading'],
   about:
     'I am Fazal Hadi, a video editor who cuts raw footage into stories people finish watching. (Placeholder text — edit it from the admin dashboard.)',
+  aboutSecondary:
+    'I treat every edit as storytelling first and software second: find the emotion in the footage, build rhythm with cuts and sound, then polish with color and motion.',
   achievements: [
     'Edited 100+ videos for creators and brands (placeholder)',
     'Specialist in short-form content with high retention (placeholder)',

@@ -14,6 +14,7 @@ export const fallbackPortfolio = {
   heroSecondaryCta: 'Let’s work together',
   heroSpecialties: ['Video editing', 'Motion design', 'Color grading'],
   about: 'I am Fazal Hadi, a video editor who cuts raw footage into stories people finish watching.',
+  aboutSecondary: 'I treat every edit as storytelling first and software second: find the emotion in the footage, build rhythm with cuts and sound, then polish with color and motion.',
   achievements: [],
   yearsExperience: 3,
   projectsCompleted: 100,

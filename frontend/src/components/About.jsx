@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 
 export default function About({ portfolio: p }) {
   const aboutText = (p.about || '').replace(/\bFazal Hadi\b/g, p.name || 'Fazal Hadi');
+  const aboutSecondary = p.aboutSecondary ?? 'I treat every edit as storytelling first and software second: find the emotion in the footage, build rhythm with cuts and sound, then polish with color and motion.';
   const initials = (p.name || 'Fazal Hadi').split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
   return (
     <section id="about" className="section">
@@ -16,7 +17,7 @@ export default function About({ portfolio: p }) {
         <div>
           <h2 className="section-title">About me</h2>
           <p className="lead">{aboutText}</p>
-          <p className="muted">I treat every edit as storytelling first and software second: find the emotion in the footage, build rhythm with cuts and sound, then polish with color and motion.</p>
+          {aboutSecondary && <p className="muted">{aboutSecondary}</p>}
           {p.achievements?.length > 0 && (
             <ul className="ticks">{p.achievements.map((a, i) => <li key={i}>{a}</li>)}</ul>
           )}

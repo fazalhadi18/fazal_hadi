@@ -83,8 +83,8 @@ export default function ManagePortfolio() {
       {tab === 'hero' && (
         <div className="panel form-grid">
           <p className="muted span2">The name and professional title are shared with the public site logo, hero intro, and footer.</p>
-          <ImageUploader label="Light mode logo" url={p.lightLogo || '/logo-light.svg'} onChange={({ url, publicId }) => setP({ ...p, lightLogo: url, lightLogoPublicId: publicId })} />
-          <ImageUploader label="Dark mode logo" url={p.darkLogo || '/logo-dark.svg'} onChange={({ url, publicId }) => setP({ ...p, darkLogo: url, darkLogoPublicId: publicId })} />
+          <ImageUploader label="Light mode logo" url={p.lightLogo || '/logo.svg'} onChange={({ url, publicId }) => setP({ ...p, lightLogo: url, lightLogoPublicId: publicId })} />
+          <ImageUploader label="Dark mode logo" url={p.darkLogo || '/logo.svg'} onChange={({ url, publicId }) => setP({ ...p, darkLogo: url, darkLogoPublicId: publicId })} />
           <VideoUploader label="Hero showcase video" url={p.heroShowcaseVideo} onChange={({ url, publicId }) => setP({ ...p, heroShowcaseVideo: url, heroShowcaseVideoPublicId: publicId })} />
           <label className="field"><span>Hero headline</span><input value={p.heroHeadline || ''} onChange={set('heroHeadline')} /></label>
           <label className="field"><span>Highlighted headline text</span><input value={p.heroHighlight || ''} onChange={set('heroHighlight')} /></label>

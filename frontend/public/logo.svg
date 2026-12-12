@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1412 1246" role="img" aria-labelledby="title">
+  <title id="title">FH Creatives</title>
+  <defs>
+    <mask id="film-perforations" maskUnits="userSpaceOnUse">
+      <rect width="1412" height="1246" fill="#fff"/>
+      <path d="M1262-4h80v170h-80zm0 202h80v60h-80zm0 101h80v60h-80zm0 101h80v60h-80zm0 101h80v60h-80zm0 101h80v60h-80zm0 101h80v60h-80zm0 101h80v60h-80z" fill="#000"/>
+    </mask>
+  </defs>
+  <path d="M8 0h750L600 185H190v165h310v180H190v335H8z" fill="#c6c6c8"/>
+  <path d="m817 8-184 197v670h184z" fill="#d49b20"/>
+  <path d="M817 350h408v180H817z" fill="#d49b20"/>
+  <path d="M1225 0h153v875h-153z" fill="#d49b20" mask="url(#film-perforations)"/>
+  <path d="M1008 410q-10-6-10 7v57q0 13 10 7l50-29q11-6 0-13z" fill="#101113"/>
+  <circle cx="585" cy="480" r="151" fill="#bcbcc0" stroke="#68686b" stroke-width="12"/>
+  <g transform="translate(585 480)" stroke="#262626" stroke-width="5" stroke-linejoin="round">
+    <path d="m-20-48 53-101a150 150 0 0 1 108 92L38-25z" fill="#d49b20"/>
+    <path d="m38-25 103-57a150 150 0 0 1-7 142L35 25z" fill="#c6c6c8"/>
+    <path d="m35 25 99 60a150 150 0 0 1-122 86L-20 46z" fill="#d49b20"/>
+    <path d="m-20 46-8 116a150 150 0 0 1-118-83L-42 25z" fill="#c6c6c8"/>
+    <path d="m-42 25-108-44a150 150 0 0 1 43-116l73 101z" fill="#d49b20"/>
+    <path d="m-34-34-80-86a150 150 0 0 1 147-29L20-43z" fill="#c6c6c8"/>
+    <circle r="63" fill="#101113"/>
+  </g>
+  <text x="706" y="1185" text-anchor="middle" fill="#f5f5f5" stroke="#111" stroke-width="9" paint-order="stroke" font-family="Arial,sans-serif" font-size="168" font-weight="900" letter-spacing="-5">CREATIVES</text>
+</svg>

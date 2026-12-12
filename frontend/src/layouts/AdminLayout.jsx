@@ -37,7 +37,7 @@ export default function AdminLayout() {
   return (
     <div className="adm">
       <aside className={`adm-side ${open ? 'open' : ''}`}>
-        <div className="adm-brand"><img className="brand-logo" src={(theme === 'dark' ? portfolio.darkLogo : portfolio.lightLogo) || `/logo-${theme}.svg`} alt={portfolio.name} /><strong>Admin</strong></div>
+        <div className="adm-brand"><img className="brand-logo" src={(theme === 'dark' ? portfolio.darkLogo : portfolio.lightLogo) || '/logo.svg'} alt={portfolio.name} /><strong>Admin</strong></div>
         <nav>
           {nav.map(([to, label, Icon]) => (
             <Link key={to} to={to} onClick={() => setOpen(false)} className={on(to) ? 'on' : ''}><Icon /> {label}</Link>

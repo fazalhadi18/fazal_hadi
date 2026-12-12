@@ -41,7 +41,7 @@ export default function usePortfolio() {
       icon.rel = 'icon';
       document.head.appendChild(icon);
     }
-    icon.href = (theme === 'dark' ? portfolio.darkLogo : portfolio.lightLogo) || `/logo-${theme}.svg`;
+    icon.href = (theme === 'dark' ? portfolio.darkLogo : portfolio.lightLogo) || '/logo.svg';
   }, [portfolio.logo, portfolio.lightLogo, portfolio.darkLogo, theme]);
   return { portfolio, state };
 }

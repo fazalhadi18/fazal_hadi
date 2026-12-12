@@ -14,7 +14,7 @@ export default function Navbar({ portfolio = {} }) {
     <header className="nav">
       <div className="container nav-inner">
         <a href="#home" className="logo" aria-label={`${portfolio.name || 'Fazal Hadi'} home`}>
-          <img src={(theme === 'dark' ? portfolio.darkLogo : portfolio.lightLogo) || `/logo-${theme}.svg`} alt={`${portfolio.name || 'Fazal Hadi'} - ${portfolio.title || 'Video Editor & Motion Designer'}`} />
+          <img src={(theme === 'dark' ? portfolio.darkLogo : portfolio.lightLogo) || '/logo.svg'} alt={`${portfolio.name || 'Fazal Hadi'} - ${portfolio.title || 'Video Editor & Motion Designer'}`} />
         </a>
         <nav className={`nav-links ${open ? 'open' : ''}`} aria-label="Primary">
           {links.map(([id, label]) => (

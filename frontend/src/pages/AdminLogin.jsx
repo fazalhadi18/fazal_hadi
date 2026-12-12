@@ -34,7 +34,7 @@ export default function AdminLogin() {
   return (
     <div className="login-page">
       <form className="login-card" onSubmit={submit} noValidate>
-        <img className="login-logo" src="/logo-dark.svg" alt="Fazal Hadi — Video Editor & Motion Designer" />
+        <img className="login-logo" src="/logo.svg" alt="FH Creatives logo" />
         <h1>Admin sign in</h1>
         <label className="field"><span>Email</span><input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} autoFocus /></label>
         <label className="field"><span>Password</span><span className="password-input-wrap"><input type={showPassword ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /><button className="password-toggle" type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword}>{showPassword ? <FiEyeOff aria-hidden="true" /> : <FiEye aria-hidden="true" />}</button></span></label>

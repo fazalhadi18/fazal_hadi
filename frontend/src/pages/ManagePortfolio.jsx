@@ -6,7 +6,7 @@ import { errMsg } from '../services/api';
 import { useToast } from '../context/ToastContext';
 import ImageUploader from '../components/ImageUploader';
 import VideoUploader from '../components/VideoUploader';
-import { serviceIconKeys, skillIconKeys } from '../components/iconMap';
+import { serviceIconKeys, serviceIcons, skillIconKeys } from '../components/iconMap';
 
 const TABS = [['about', 'About me'], ['hero', 'Hero & branding'], ['services', 'Services'], ['skills', 'Skills'], ['experience', 'Experience'], ['social', 'Contact & social']];
 const lines = (arr = []) => arr.join('\n');
@@ -100,7 +100,27 @@ export default function ManagePortfolio() {
           {p.services.map((s, i) => (
             <div className="panel form-grid" key={s._id || i}>
               <label className="field"><span>Title</span><input value={s.title} onChange={(e) => setItem('services', i, { title: e.target.value })} /></label>
-              <label className="field"><span>Icon</span><select value={s.icon} onChange={(e) => setItem('services', i, { icon: e.target.value })}>{serviceIconKeys.map((k) => <option key={k}>{k}</option>)}</select></label>
+              <fieldset className="service-icon-field">
+                <legend>Icon</legend>
+                <div className="service-icon-options">
+                  {serviceIconKeys.map((key) => {
+                    const Icon = serviceIcons[key];
+                    return (
+                      <label className="service-icon-choice" key={key} title={key}>
+                        <input
+                          type="radio"
+                          name={`service-icon-${s._id || i}`}
+                          value={key}
+                          aria-label={key}
+                          checked={s.icon === key}
+                          onChange={() => setItem('services', i, { icon: key })}
+                        />
+                        <span><Icon aria-hidden="true" /></span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
               <label className="field span2"><span>Description</span><textarea rows="2" value={s.description} onChange={(e) => setItem('services', i, { description: e.target.value })} /></label>
               <button className="btn btn-link danger span2" onClick={() => rmItem('services', i)}><FiTrash2 /> Remove service</button>
             </div>

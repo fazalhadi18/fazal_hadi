@@ -11,26 +11,30 @@ import ManageCategories from './pages/ManageCategories';
 import ManagePortfolio from './pages/ManagePortfolio';
 import ManageTestimonials from './pages/ManageTestimonials';
 import Settings from './pages/Settings';
+import StarCursor from './components/StarCursor';
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/admin/login" element={<AdminLogin />} />
-      <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
-      <Route element={<ProtectedRoute />}>
-        <Route element={<AdminLayout />}>
-          <Route path="/admin/dashboard" element={<AdminDashboard />} />
-          <Route path="/admin/videos" element={<ManageVideos />} />
-          <Route path="/admin/videos/new" element={<AddVideo />} />
-          <Route path="/admin/videos/:id/edit" element={<EditVideo />} />
-          <Route path="/admin/categories" element={<ManageCategories />} />
-          <Route path="/admin/portfolio" element={<ManagePortfolio />} />
-          <Route path="/admin/testimonials" element={<ManageTestimonials />} />
-          <Route path="/admin/settings" element={<Settings />} />
+    <>
+      <StarCursor />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
+        <Route element={<ProtectedRoute />}>
+          <Route element={<AdminLayout />}>
+            <Route path="/admin/dashboard" element={<AdminDashboard />} />
+            <Route path="/admin/videos" element={<ManageVideos />} />
+            <Route path="/admin/videos/new" element={<AddVideo />} />
+            <Route path="/admin/videos/:id/edit" element={<EditVideo />} />
+            <Route path="/admin/categories" element={<ManageCategories />} />
+            <Route path="/admin/portfolio" element={<ManagePortfolio />} />
+            <Route path="/admin/testimonials" element={<ManageTestimonials />} />
+            <Route path="/admin/settings" element={<Settings />} />
+          </Route>
         </Route>
-      </Route>
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
   );
 }

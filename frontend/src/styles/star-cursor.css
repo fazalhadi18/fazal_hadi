@@ -1,0 +1,32 @@
+.star-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star-cursor__star {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--star-size);
+  height: var(--star-size);
+  background: #CF9923;
+  clip-path: polygon(50% 0%, 61% 36%, 98% 36%, 68% 58%, 79% 94%, 50% 72%, 21% 94%, 32% 58%, 2% 36%, 39% 36%);
+  filter: drop-shadow(0 0 5px rgb(207 153 35 / 55%));
+  opacity: 0;
+  transition: opacity 130ms ease;
+  transition-delay: var(--star-delay);
+  will-change: transform;
+}
+
+.has-star-cursor .star-cursor__star {
+  opacity: var(--star-opacity);
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .star-cursor {
+    display: none;
+  }
+}

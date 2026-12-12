@@ -8,6 +8,7 @@ import { ToastProvider } from './context/ToastContext';
 import './index.css';
 import './styles/hero-title.css';
 import './styles/admin.css';
+import './styles/star-cursor.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

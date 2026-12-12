@@ -1,5 +1,6 @@
 import { FiFilm, FiYoutube, FiInstagram, FiHeart, FiCamera, FiSliders, FiLayers, FiVolume2, FiBriefcase, FiMonitor, FiScissors, FiZap, FiAperture, FiVideo } from 'react-icons/fi';
 import { FaTiktok, FaBullhorn } from 'react-icons/fa';
+import { LuAudioLines, LuBookOpen, LuBuilding } from 'react-icons/lu';
 import { SiDavinciresolve } from 'react-icons/si';
 
 // Adobe logos are not in the icon pack, so they are drawn as lettermark badges.
@@ -9,7 +10,8 @@ const badge = (letters) =>
   };
 
 export const serviceIcons = {
-  film: FiFilm, youtube: FiYoutube, instagram: FiInstagram, tiktok: FaTiktok, heart: FiHeart, camera: FiCamera,
+  'audio-lines': LuAudioLines, film: FiFilm, building: LuBuilding, 'book-open': LuBookOpen,
+  youtube: FiYoutube, instagram: FiInstagram, tiktok: FaTiktok, heart: FiHeart, camera: FiCamera,
   sliders: FiSliders, layers: FiLayers, megaphone: FaBullhorn, briefcase: FiBriefcase, monitor: FiMonitor, video: FiVideo,
 };
 

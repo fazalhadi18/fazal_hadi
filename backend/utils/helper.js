@@ -64,6 +64,7 @@ export const defaultPortfolio = {
     ['Color Grading', 'sliders', 'Consistent, mood-driven color that matches your story.'],
     ['Motion Graphics', 'layers', 'Animated titles, lower thirds, logos and explainers.'],
     ['Typography', 'type', 'Custom typography and text treatments for titles, captions, and motion graphics.'],
+    ['AI Video Creation', 'cpu', 'Create polished videos with AI-powered generation and editing workflows.'],
     ['Promotional Videos', 'megaphone', 'Short promos that explain an offer and drive action.'],
     ['Commercial Video Editing', 'briefcase', 'Polished ads and product videos for brands.'],
   ].map(([title, icon, description]) => ({ title, icon, description })),

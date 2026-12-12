@@ -1,4 +1,4 @@
-import { FiFilm, FiYoutube, FiInstagram, FiHeart, FiCamera, FiSliders, FiLayers, FiVolume2, FiBriefcase, FiMonitor, FiScissors, FiZap, FiAperture, FiVideo } from 'react-icons/fi';
+import { FiFilm, FiType, FiYoutube, FiInstagram, FiHeart, FiCamera, FiSliders, FiLayers, FiVolume2, FiBriefcase, FiMonitor, FiScissors, FiZap, FiAperture, FiVideo } from 'react-icons/fi';
 import { FaTiktok, FaBullhorn } from 'react-icons/fa';
 import { LuAudioLines, LuBookOpen, LuBuilding } from 'react-icons/lu';
 import { SiDavinciresolve } from 'react-icons/si';
@@ -10,7 +10,7 @@ const badge = (letters) =>
   };
 
 export const serviceIcons = {
-  'audio-lines': LuAudioLines, film: FiFilm, building: LuBuilding, 'book-open': LuBookOpen,
+  'audio-lines': LuAudioLines, type: FiType, film: FiFilm, building: LuBuilding, 'book-open': LuBookOpen,
   youtube: FiYoutube, instagram: FiInstagram, tiktok: FaTiktok, heart: FiHeart, camera: FiCamera,
   sliders: FiSliders, layers: FiLayers, megaphone: FaBullhorn, briefcase: FiBriefcase, monitor: FiMonitor, video: FiVideo,
 };

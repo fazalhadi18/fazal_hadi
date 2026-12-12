@@ -1291,7 +1291,7 @@ code {
 }
 
 .testimonial-arrow:hover {
-  border-color: #5777ff;
+  border-color: #CF9923;
   color: var(--text);
   transform: scale(1.04);
 }
